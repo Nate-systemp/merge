@@ -1,0 +1,241 @@
+/* --- Design System Variables --- */
+:root {
+    --font-primary: 'Outfit', sans-serif;
+    
+    /* Elegant soft pale green background palette */
+    --bg-primary: #f7fbf7;
+    --bg-glass: rgba(247, 251, 247, 0.85);
+    --border-color: rgba(17, 17, 17, 0.08);
+    
+    /* Text Colors */
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    
+    /* Animation Timing */
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --- Base Resets --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* --- Header / Navigation Layout --- */
+.site-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition-smooth);
+}
+
+/* Scroll state styling (added via JS) */
+.site-header.scrolled {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+/* Logo Styling */
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    text-decoration: none;
+    user-select: none;
+    transition: var(--transition-smooth);
+}
+
+.logo:hover {
+    opacity: 0.8;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--text-primary);
+    text-decoration: none;
+    position: relative;
+    padding: 0.5rem 0;
+    transition: var(--transition-fast);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background-color: var(--text-primary);
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Actions Buttons (Right) */
+.nav-actions {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.35rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+}
+
+.action-btn:hover {
+    background-color: rgba(17, 17, 17, 0.05);
+    transform: scale(1.08);
+}
+
+.nav-icon {
+    display: block;
+    stroke-width: 1.6px; /* Elegant thin line profile */
+}
+
+/* Burger Menu Toggle (Mobile) */
+.burger-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+    padding: 0;
+}
+
+.burger-line {
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-primary);
+    transition: var(--transition-smooth);
+    transform-origin: left center;
+}
+
+/* Placeholder Content Styling */
+.content-placeholder {
+    max-width: 800px;
+    margin: 8rem auto;
+    padding: 0 2rem;
+    text-align: center;
+}
+
+.content-placeholder h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+}
+
+.content-placeholder p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* --- Mobile Menu Styles (Media Query) --- */
+@media (max-width: 768px) {
+    .burger-menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 300px;
+        height: 100vh;
+        background-color: var(--bg-primary);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.05);
+        border-left: 1px solid var(--border-color);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 6rem 3rem 3rem 3rem;
+        gap: 2rem;
+        z-index: 1050;
+        transition: var(--transition-smooth);
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-link {
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+    }
+
+    /* Transform Burger to 'X' */
+    .burger-menu-toggle.active .burger-line:nth-child(1) {
+        transform: rotate(45deg);
+        width: 20px;
+    }
+
+    .burger-menu-toggle.active .burger-line:nth-child(2) {
+        opacity: 0;
+        width: 0;
+    }
+
+    .burger-menu-toggle.active .burger-line:nth-child(3) {
+        transform: rotate(-45deg);
+        width: 20px;
+    }
+}
